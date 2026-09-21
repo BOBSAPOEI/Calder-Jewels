@@ -37,6 +37,8 @@ body {
 
 .font-display {
   font-family: var(--font-playfair), serif;
+  font-weight: 600;
+  font-optical-sizing: auto;
 }
 
 .glass-panel {

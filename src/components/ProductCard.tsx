@@ -60,7 +60,7 @@ export default function ProductCard({ product }: { product: Product }) {
               {product.isNew ? "Baru" : "Sale"}
             </p>
           )}
-          <h3 className="mt-0.5 text-sm font-medium text-foreground">
+          <h3 className="mt-0.5 text-sm font-semibold text-foreground">
             {product.name}
           </h3>
           <p className="text-xs text-muted">{product.category}</p>

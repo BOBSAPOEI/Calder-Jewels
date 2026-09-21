@@ -38,8 +38,9 @@ export default function CategoryShowcase() {
                   />
                 </div>
                 <div className="mt-3 text-center">
-                  <h3 className="text-base text-foreground">{cat.name}</h3>
-                  <p className="mt-0.5 text-xs text-muted">{cat.description}</p>
+                  <h3 className="font-display text-lg text-foreground">
+                    {cat.name}
+                  </h3>
                 </div>
               </Link>
             </motion.div>
