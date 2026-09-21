@@ -56,11 +56,11 @@ export default function CheckoutModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="glass-panel relative w-full max-w-md rounded-2xl p-6 sm:p-8"
+            className="glass-panel relative w-full max-w-md p-6 sm:p-8"
           >
             <button
               onClick={handleClose}
-              className="absolute right-5 top-5 text-foreground/60 hover:text-gold-soft"
+              className="absolute right-5 top-5 text-foreground/60 hover:text-foreground"
               aria-label="Tutup"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -118,7 +118,7 @@ export default function CheckoutModal({
 
                   <div className="mt-2 flex items-center justify-between border-t hairline pt-4 text-sm">
                     <span className="text-muted">Subtotal</span>
-                    <span className="font-display text-lg text-gold-soft">
+                    <span className="font-display text-lg text-foreground">
                       {new Intl.NumberFormat("id-ID", {
                         style: "currency",
                         currency: "IDR",
@@ -130,7 +130,7 @@ export default function CheckoutModal({
                   <button
                     type="submit"
                     disabled={items.length === 0}
-                    className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-background transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mt-2 flex items-center justify-center gap-2 bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.7 14.3c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.6-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.1.3-.3.5-.1.2-.3.3-.4.5-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.5.3.1.2.1.9-.1 1.6Z" />
@@ -155,7 +155,7 @@ export default function CheckoutModal({
                 </p>
                 <button
                   onClick={handleClose}
-                  className="mt-6 rounded-full border border-gold/50 px-6 py-2.5 text-sm text-gold-soft hover:bg-gold/10"
+                  className="mt-6 border border-foreground px-6 py-2.5 text-sm text-foreground hover:bg-surface"
                 >
                   Kembali Belanja
                 </button>

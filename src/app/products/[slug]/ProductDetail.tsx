@@ -47,9 +47,9 @@ export default function ProductDetail({ product }: { product: Product }) {
   return (
     <>
       <nav className="mb-6 flex items-center gap-2 text-xs text-muted">
-        <Link href="/" className="hover:text-gold-soft">Beranda</Link>
+        <Link href="/" className="hover:text-foreground">Beranda</Link>
         <span>/</span>
-        <Link href="/products" className="hover:text-gold-soft">Koleksi</Link>
+        <Link href="/products" className="hover:text-foreground">Koleksi</Link>
         <span>/</span>
         <span className="text-foreground/70">{product.name}</span>
       </nav>
@@ -59,20 +59,20 @@ export default function ProductDetail({ product }: { product: Product }) {
           <div className="mb-4 flex gap-2">
             <button
               onClick={() => setViewMode("foto")}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`px-4 py-2 text-xs font-medium transition-colors ${
                 viewMode === "foto"
-                  ? "bg-gold text-background"
-                  : "border border-white/15 text-foreground/70 hover:border-gold hover:text-gold-soft"
+                  ? "bg-foreground text-background"
+                  : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
               }`}
             >
               Foto
             </button>
             <button
               onClick={() => setViewMode("3d")}
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-medium transition-colors ${
                 viewMode === "3d"
-                  ? "bg-gold text-background"
-                  : "border border-white/15 text-foreground/70 hover:border-gold hover:text-gold-soft"
+                  ? "bg-foreground text-background"
+                  : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
               }`}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -90,7 +90,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.35 }}
-                className="relative aspect-square overflow-hidden rounded-2xl border hairline"
+                className="relative aspect-square overflow-hidden bg-surface"
               >
                 <Image
                   src={product.images[activeImage]}
@@ -101,13 +101,15 @@ export default function ProductDetail({ product }: { product: Product }) {
                   className="object-cover"
                 />
               </motion.div>
-              <div className="mt-4 flex gap-3">
+              <div className="mt-3 flex gap-3">
                 {product.images.map((img, idx) => (
                   <button
                     key={img + idx}
                     onClick={() => setActiveImage(idx)}
-                    className={`relative h-20 w-20 overflow-hidden rounded-xl border transition-colors ${
-                      activeImage === idx ? "border-gold" : "hairline"
+                    className={`relative h-20 w-20 overflow-hidden bg-surface transition-colors ${
+                      activeImage === idx
+                        ? "outline outline-2 outline-offset-2 outline-foreground"
+                        : ""
                     }`}
                   >
                     <Image src={img} alt="" fill sizes="80px" className="object-cover" />
@@ -116,7 +118,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               </div>
             </>
           ) : (
-            <div className="relative aspect-square overflow-hidden rounded-2xl border hairline">
+            <div className="relative aspect-square overflow-hidden bg-surface">
               <JewelryScene
                 variant={categoryToJewelVariant(product.category)}
                 className="h-full w-full"
@@ -150,7 +152,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           </div>
 
           <div className="mt-5 flex items-center gap-3">
-            <span className="font-display text-2xl text-gold-soft">
+            <span className="font-display text-2xl text-foreground">
               {formatIDR(product.price)}
             </span>
             {product.compareAtPrice && (
@@ -171,10 +173,10 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <button
                   key={m}
                   onClick={() => setMaterial(m)}
-                  className={`rounded-full px-4 py-2 text-xs transition-colors ${
+                  className={`px-4 py-2 text-xs transition-colors ${
                     material === m
-                      ? "bg-gold text-background"
-                      : "border border-white/15 text-foreground/70 hover:border-gold hover:text-gold-soft"
+                      ? "bg-foreground text-background"
+                      : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
                   }`}
                 >
                   {m}
@@ -192,10 +194,10 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <button
                   key={s}
                   onClick={() => setSize(s)}
-                  className={`min-w-[3rem] rounded-full px-4 py-2 text-xs transition-colors ${
+                  className={`min-w-[3rem] px-4 py-2 text-xs transition-colors ${
                     size === s
-                      ? "bg-gold text-background"
-                      : "border border-white/15 text-foreground/70 hover:border-gold hover:text-gold-soft"
+                      ? "bg-foreground text-background"
+                      : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
                   }`}
                 >
                   {s}
@@ -205,17 +207,17 @@ export default function ProductDetail({ product }: { product: Product }) {
           </div>
 
           <div className="mt-8 flex items-center gap-4">
-            <div className="flex items-center rounded-full border hairline">
+            <div className="flex items-center border border-foreground/15">
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-4 py-2.5 text-foreground/70 hover:text-gold-soft"
+                className="px-4 py-2.5 text-foreground/70 hover:text-foreground"
               >
                 −
               </button>
               <span className="min-w-[2rem] text-center text-sm">{quantity}</span>
               <button
                 onClick={() => setQuantity((q) => q + 1)}
-                className="px-4 py-2.5 text-foreground/70 hover:text-gold-soft"
+                className="px-4 py-2.5 text-foreground/70 hover:text-foreground"
               >
                 +
               </button>
@@ -225,13 +227,13 @@ export default function ProductDetail({ product }: { product: Product }) {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               onClick={handleAddToCart}
-              className="flex-1 rounded-full border border-gold/60 px-6 py-3.5 text-sm font-semibold text-gold-soft transition-colors hover:bg-gold/10"
+              className="flex-1 border border-foreground px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
             >
               Tambah ke Keranjang
             </button>
             <button
               onClick={handleBuyNow}
-              className="flex-1 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
+              className="flex-1 bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
               Beli Sekarang
             </button>

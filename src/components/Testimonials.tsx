@@ -42,7 +42,7 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="glass-panel rounded-2xl p-6"
+            className="glass-panel p-6"
           >
             <blockquote className="text-sm leading-relaxed text-foreground/80">
               &ldquo;{t.quote}&rdquo;

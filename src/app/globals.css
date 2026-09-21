@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0a09;
-  --foreground: #f5f1e8;
-  --muted: #a8a29a;
-  --gold: #c9a24b;
-  --gold-soft: #e4c98a;
-  --panel: rgba(255, 255, 255, 0.04);
-  --panel-border: rgba(255, 255, 255, 0.1);
+  --background: #ffffff;
+  --surface: #f4efe7;
+  --foreground: #16140f;
+  --muted: #726c63;
+  --gold: #a9824f;
+  --gold-soft: #8a6a3d;
+  --panel-border: rgba(22, 20, 15, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-gold: var(--gold);
@@ -39,32 +40,31 @@ body {
 }
 
 .glass-panel {
-  background: var(--panel);
+  background: var(--background);
   border: 1px solid var(--panel-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 3px rgba(22, 20, 15, 0.05);
 }
 
 .text-gradient-gold {
-  background: linear-gradient(120deg, var(--gold-soft), var(--gold) 60%, #a67c2e);
+  background: linear-gradient(120deg, var(--gold-soft), var(--gold) 55%, #6b5030);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hairline {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--panel-border);
 }
 
 ::selection {
   background: var(--gold);
-  color: #0b0a09;
+  color: #ffffff;
 }
 
 .input-field {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.375rem;
   padding: 0.65rem 0.9rem;
   font-size: 0.875rem;
   color: var(--foreground);
@@ -73,7 +73,7 @@ body {
 }
 
 .input-field::placeholder {
-  color: rgba(245, 241, 232, 0.35);
+  color: rgba(22, 20, 15, 0.35);
 }
 
 .input-field:focus {

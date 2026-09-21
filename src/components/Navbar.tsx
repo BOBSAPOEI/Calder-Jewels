@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
 
 const NAV_LINKS = [
@@ -13,26 +13,25 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { count, openCart } = useCart();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
-        scrolled
-          ? "border-b hairline bg-background/85 backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
+    <header className="sticky top-0 z-40 border-b hairline bg-background">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-        <Link href="/" className="font-display text-xl tracking-wide text-foreground">
+        <button
+          className="flex h-9 w-9 items-center justify-center text-foreground md:hidden"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Buka menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <Link
+          href="/"
+          className="font-display text-xl tracking-wide text-foreground md:absolute md:left-1/2 md:-translate-x-1/2"
+        >
           Calder <span className="text-gradient-gold">Jewels</span>
         </Link>
 
@@ -41,45 +40,34 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm text-foreground/80 transition-colors hover:text-gold-soft"
+              className="text-sm text-foreground/75 transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={openCart}
-            aria-label="Buka keranjang"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-foreground transition-colors hover:border-gold hover:text-gold-soft"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M6 6h15l-1.5 9h-12z" />
-              <path d="M6 6 5 3H2" />
-              <circle cx="9.5" cy="20" r="1" fill="currentColor" stroke="none" />
-              <circle cx="17.5" cy="20" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-semibold text-background">
-                {count}
-              </span>
-            )}
-          </button>
-          <button
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-foreground md:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Buka menu"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
-        </div>
+        <button
+          onClick={openCart}
+          aria-label="Buka keranjang"
+          className="relative flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-gold-soft"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M6 6h15l-1.5 9h-12z" />
+            <path d="M6 6 5 3H2" />
+            <circle cx="9.5" cy="20" r="1" fill="currentColor" stroke="none" />
+            <circle cx="17.5" cy="20" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          {count > 0 && (
+            <span className="absolute -right-1.5 -top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">
+              {count}
+            </span>
+          )}
+        </button>
       </nav>
 
       {mobileOpen && (
-        <div className="border-b hairline bg-background/95 backdrop-blur-xl px-6 py-4 md:hidden">
+        <div className="border-b hairline bg-background px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <Link

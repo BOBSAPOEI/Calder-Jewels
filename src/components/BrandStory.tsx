@@ -10,7 +10,7 @@ const STATS = [
 
 export default function BrandStory() {
   return (
-    <section className="border-y hairline bg-white/[0.02] py-24">
+    <section className="border-y hairline bg-surface py-24">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-8">
         <motion.div
           initial={{ opacity: 0, x: -24 }}

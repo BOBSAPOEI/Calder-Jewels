@@ -39,7 +39,7 @@ export default function CartDrawer() {
                 </h2>
                 <button
                   onClick={closeCart}
-                  className="text-foreground/60 hover:text-gold-soft"
+                  className="text-foreground/60 hover:text-foreground"
                   aria-label="Tutup keranjang"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -63,7 +63,7 @@ export default function CartDrawer() {
                         key={`${item.productId}-${item.size}-${item.material}`}
                         className="flex gap-4"
                       >
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border hairline">
+                        <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-surface">
                           <Image
                             src={item.image}
                             alt={item.name}
@@ -93,7 +93,7 @@ export default function CartDrawer() {
                             {item.material} · Ukuran {item.size}
                           </p>
                           <div className="mt-2 flex items-center justify-between">
-                            <div className="flex items-center rounded-full border hairline">
+                            <div className="flex items-center border border-foreground/15">
                               <button
                                 onClick={() =>
                                   updateQuantity(
@@ -103,7 +103,7 @@ export default function CartDrawer() {
                                     item.quantity - 1
                                   )
                                 }
-                                className="px-2.5 py-1 text-foreground/70 hover:text-gold-soft"
+                                className="px-2.5 py-1 text-foreground/70 hover:text-foreground"
                               >
                                 −
                               </button>
@@ -119,12 +119,12 @@ export default function CartDrawer() {
                                     item.quantity + 1
                                   )
                                 }
-                                className="px-2.5 py-1 text-foreground/70 hover:text-gold-soft"
+                                className="px-2.5 py-1 text-foreground/70 hover:text-foreground"
                               >
                                 +
                               </button>
                             </div>
-                            <span className="text-sm font-medium text-gold-soft">
+                            <span className="text-sm font-medium text-foreground">
                               {formatIDR(item.price * item.quantity)}
                             </span>
                           </div>
@@ -145,7 +145,7 @@ export default function CartDrawer() {
                   </div>
                   <button
                     onClick={() => setCheckoutOpen(true)}
-                    className="w-full rounded-full bg-gold py-3.5 text-sm font-semibold text-background transition-transform hover:scale-[1.01]"
+                    className="w-full bg-foreground py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
                   >
                     Checkout Sekarang
                   </button>

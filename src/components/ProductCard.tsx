@@ -31,11 +31,8 @@ export default function ProductCard({ product }: { product: Product }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      <Link
-        href={`/products/${product.slug}`}
-        className="group block overflow-hidden rounded-2xl border hairline bg-white/[0.02] transition-colors hover:border-gold/40"
-      >
-        <div className="relative aspect-square overflow-hidden">
+      <Link href={`/products/${product.slug}`} className="group block">
+        <div className="relative aspect-square overflow-hidden bg-surface">
           <Image
             src={product.images[0]}
             alt={product.name}
@@ -43,22 +40,10 @@ export default function ProductCard({ product }: { product: Product }) {
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-
-          {product.isNew && (
-            <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-background">
-              Baru
-            </span>
-          )}
-          {product.compareAtPrice && (
-            <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gold-soft">
-              Sale
-            </span>
-          )}
 
           <button
             onClick={quickAdd}
-            className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-background opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+            className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center bg-foreground text-background opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
             aria-label={`Tambah ${product.name} ke keranjang`}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -69,15 +54,18 @@ export default function ProductCard({ product }: { product: Product }) {
           </button>
         </div>
 
-        <div className="p-4">
-          <p className="text-[11px] uppercase tracking-wider text-muted">
-            {product.category}
-          </p>
-          <h3 className="mt-1 font-display text-base text-foreground">
+        <div className="pt-3">
+          {(product.isNew || product.compareAtPrice) && (
+            <p className="text-xs text-muted">
+              {product.isNew ? "Baru" : "Sale"}
+            </p>
+          )}
+          <h3 className="mt-0.5 text-sm font-medium text-foreground">
             {product.name}
           </h3>
-          <div className="mt-2 flex items-center gap-2">
-            <span className="text-sm font-medium text-gold-soft">
+          <p className="text-xs text-muted">{product.category}</p>
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="text-sm text-foreground">
               {formatIDR(product.price)}
             </span>
             {product.compareAtPrice && (

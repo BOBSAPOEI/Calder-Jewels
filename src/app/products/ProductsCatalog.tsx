@@ -63,10 +63,10 @@ export default function ProductsCatalog() {
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`px-4 py-2 text-xs font-medium transition-colors ${
                 category === cat
-                  ? "bg-gold text-background"
-                  : "border border-white/15 text-foreground/70 hover:border-gold hover:text-gold-soft"
+                  ? "bg-foreground text-background"
+                  : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
               }`}
             >
               {cat}
