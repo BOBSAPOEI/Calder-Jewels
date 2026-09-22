@@ -7,8 +7,9 @@ import { useCatalog } from "@/lib/use-catalog";
 import { ProductCategory } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 
-const CATEGORY_FILTERS: (ProductCategory | "Semua")[] = [
+const CATEGORY_FILTERS: (ProductCategory | "Semua" | "Baru")[] = [
   "Semua",
+  "Baru",
   "Cincin",
   "Kalung",
   "Gelang",
@@ -24,17 +25,19 @@ const SORT_OPTIONS = [
 
 export default function ProductsCatalog() {
   const searchParams = useSearchParams();
-  const initialCategory = (searchParams.get("category") as ProductCategory) || "Semua";
+  const initialCategory = (searchParams.get("category") as ProductCategory | "Baru") || "Semua";
   const { products: catalog } = useCatalog();
 
-  const [category, setCategory] = useState<ProductCategory | "Semua">(
+  const [category, setCategory] = useState<ProductCategory | "Semua" | "Baru">(
     CATEGORY_FILTERS.includes(initialCategory) ? initialCategory : "Semua"
   );
   const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]["value"]>("featured");
 
   const products = useMemo(() => {
     let list = [...catalog];
-    if (category !== "Semua") {
+    if (category === "Baru") {
+      list = list.filter((p) => p.isNew);
+    } else if (category !== "Semua") {
       list = list.filter((p) => p.category === category);
     }
     if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
@@ -47,10 +50,10 @@ export default function ProductsCatalog() {
     <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
       <div className="flex flex-col items-center text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
-          Koleksi Lengkap
+          {category === "Baru" ? "Baru Tiba" : "Koleksi Lengkap"}
         </p>
         <h1 className="mt-3 font-display text-4xl text-foreground sm:text-5xl">
-          Semua Perhiasan
+          {category === "Baru" ? "Yang Baru Datang" : "Semua Perhiasan"}
         </h1>
         <p className="mt-3 max-w-lg text-sm text-muted">
           {catalog.length} desain yang masih kami produksi. Stok kadang habis

@@ -9,10 +9,12 @@ import { useAuth } from "@/lib/auth-context";
 import { useWishlist } from "@/lib/wishlist-context";
 
 const NAV_LINKS = [
-  { href: "/", label: "Beranda" },
+  { href: "/products?category=Baru", label: "Baru" },
   { href: "/products", label: "Koleksi" },
   { href: "/products?category=Cincin", label: "Cincin" },
   { href: "/products?category=Kalung", label: "Kalung" },
+  { href: "/products?category=Gelang", label: "Gelang" },
+  { href: "/products?category=Anting", label: "Anting" },
   { href: "/stores", label: "Toko Kami" },
 ];
 
@@ -40,34 +42,33 @@ export default function Navbar() {
       </div>
       <div className="border-b hairline bg-background">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-        <button
-          className="flex h-9 w-9 items-center justify-center text-foreground md:hidden"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Buka menu"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
+        <div className="flex items-center gap-10">
+          <button
+            className="flex h-9 w-9 items-center justify-center text-foreground md:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Buka menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
 
-        <Link
-          href="/"
-          className="font-display text-xl tracking-wide text-foreground md:absolute md:left-1/2 md:-translate-x-1/2"
-        >
-          Calder <span className="text-gradient-gold">Jewels</span>
-        </Link>
+          <Link href="/" className="font-display text-xl tracking-wide text-foreground">
+            Calder <span className="text-gradient-gold">Jewels</span>
+          </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="group relative text-sm text-foreground/75 transition-colors duration-500 hover:text-foreground"
-            >
-              {link.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-foreground transition-all duration-500 ease-out group-hover:w-full" />
-            </Link>
-          ))}
+          <div className="hidden items-center gap-8 md:flex">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="group relative text-sm text-foreground/75 transition-colors duration-500 hover:text-foreground"
+              >
+                {link.label}
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-foreground transition-all duration-500 ease-out group-hover:w-full" />
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center gap-1">

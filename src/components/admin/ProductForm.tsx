@@ -33,7 +33,7 @@ export default function ProductForm({ product }: { product?: Product }) {
   const [materials, setMaterials] = useState<string[]>(product?.materials ?? []);
   const [sizes, setSizes] = useState(product?.sizes.join(", ") ?? "");
   const [images, setImages] = useState<string[]>(product?.images ?? []);
-  const [isNew, setIsNew] = useState(product?.isNew ?? false);
+  const [isNew, setIsNew] = useState(isEdit ? product?.isNew ?? false : true);
   const [isFeatured, setIsFeatured] = useState(product?.isFeatured ?? false);
 
   const [uploading, setUploading] = useState(false);
