@@ -115,7 +115,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                     fill={wishlisted ? "currentColor" : "none"}
                     stroke="currentColor"
                     strokeWidth="1.6"
-                    className="text-foreground"
+                    className={wishlisted ? "text-blush-deep" : "text-foreground"}
                   >
                     <path d="M12 20.5s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.3C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5 4 3.5 7.2-2.5 4.7-10 9.3-10 9.3Z" />
                   </svg>

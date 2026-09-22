@@ -7,6 +7,8 @@
   --muted: #726c63;
   --gold: #a9824f;
   --gold-soft: #8a6a3d;
+  --blush: #e0a3a8;
+  --blush-deep: #c9747c;
   --panel-border: rgba(22, 20, 15, 0.1);
 }
 
@@ -17,6 +19,8 @@
   --color-muted: var(--muted);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-manrope);
 }

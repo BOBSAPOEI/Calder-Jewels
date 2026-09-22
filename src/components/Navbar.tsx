@@ -16,7 +16,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b hairline bg-background">
+    <header className="sticky top-0 z-40">
+      <div className="bg-blush py-2 text-center text-xs font-medium tracking-wide text-white">
+        Gratis ongkir untuk pembelian pertama — pakai kode{" "}
+        <span className="font-semibold">CALDER10</span>
+      </div>
+      <div className="border-b hairline bg-background">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
         <button
           className="flex h-9 w-9 items-center justify-center text-foreground md:hidden"
@@ -82,6 +87,7 @@ export default function Navbar() {
           </div>
         </div>
       )}
+      </div>
     </header>
   );
 }
