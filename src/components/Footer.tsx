@@ -28,6 +28,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-medium text-foreground">Bantuan</h4>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-muted">
+              <li><Link href="/stores" className="hover:text-gold-soft">Toko Kami</Link></li>
               <li>Panduan Ukuran</li>
               <li>Pengiriman & Retur</li>
               <li>Perawatan Perhiasan</li>

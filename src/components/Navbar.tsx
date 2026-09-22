@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/products", label: "Koleksi" },
   { href: "/products?category=Cincin", label: "Cincin" },
   { href: "/products?category=Kalung", label: "Kalung" },
+  { href: "/stores", label: "Toko Kami" },
 ];
 
 export default function Navbar() {
