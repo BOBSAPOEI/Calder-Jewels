@@ -41,3 +41,46 @@ export function buildWhatsAppLink(items: CartItem[], details: CheckoutDetails) {
   const message = buildOrderMessage(items, details);
   return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+export type FullCheckoutSummary = {
+  orderRef: string;
+  address: { name: string; phone: string; address: string; city: string; postalCode: string };
+  deliveryLabel: string;
+  giftWrap: boolean;
+  paymentLabel: string;
+  subtotal: number;
+  deliveryFee: number;
+  giftWrapFee: number;
+  total: number;
+};
+
+export function buildFullCheckoutMessage(items: CartItem[], summary: FullCheckoutSummary) {
+  const lines = [
+    `Halo Calder Jewels, pesanan #${summary.orderRef} saya sudah "dibayar" lewat simulasi checkout di situs:`,
+    "",
+    ...items.map(
+      (item, i) =>
+        `${i + 1}. ${item.name} (${item.material}, Ukuran ${item.size}) x${item.quantity} — ${formatIDR(
+          item.price * item.quantity
+        )}`
+    ),
+    "",
+    `Subtotal: ${formatIDR(summary.subtotal)}`,
+    `Ongkir (${summary.deliveryLabel}): ${formatIDR(summary.deliveryFee)}`,
+    ...(summary.giftWrap ? [`Gift wrap: ${formatIDR(summary.giftWrapFee)}`] : []),
+    `Total: ${formatIDR(summary.total)}`,
+    `Metode pembayaran: ${summary.paymentLabel}`,
+    "",
+    `Nama: ${summary.address.name}`,
+    `No. HP: ${summary.address.phone}`,
+    `Alamat: ${summary.address.address}, ${summary.address.city} ${summary.address.postalCode}`,
+    "",
+    "Mohon dikonfirmasi dan diproses ya. Terima kasih!",
+  ];
+  return lines.join("\n");
+}
+
+export function buildFullCheckoutLink(items: CartItem[], summary: FullCheckoutSummary) {
+  const message = buildFullCheckoutMessage(items, summary);
+  return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

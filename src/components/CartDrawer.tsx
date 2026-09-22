@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "@/lib/cart-context";
@@ -143,11 +144,18 @@ export default function CartDrawer() {
                       {formatIDR(subtotal)}
                     </span>
                   </div>
+                  <Link
+                    href="/checkout"
+                    onClick={closeCart}
+                    className="block w-full bg-foreground py-3.5 text-center text-sm font-medium text-background transition-opacity hover:opacity-85"
+                  >
+                    Checkout Lengkap
+                  </Link>
                   <button
                     onClick={() => setCheckoutOpen(true)}
-                    className="w-full bg-foreground py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                    className="mt-2.5 w-full border border-foreground/20 py-3 text-sm text-foreground transition-colors hover:border-foreground/50"
                   >
-                    Checkout Sekarang
+                    Checkout Cepat via WhatsApp
                   </button>
                 </div>
               )}

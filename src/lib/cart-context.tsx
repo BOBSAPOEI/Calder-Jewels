@@ -28,6 +28,7 @@ type CartContextValue = {
   clearCart: () => void;
   subtotal: number;
   count: number;
+  hydrated: boolean;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -123,6 +124,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     clearCart,
     subtotal,
     count,
+    hydrated,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
