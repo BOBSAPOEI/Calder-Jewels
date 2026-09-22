@@ -8,7 +8,9 @@ import { motion } from "framer-motion";
 import { Product } from "@/lib/types";
 import { formatIDR, categoryToJewelVariant } from "@/lib/products";
 import { useCart } from "@/lib/cart-context";
+import { useWishlist } from "@/lib/wishlist-context";
 import CheckoutModal from "@/components/CheckoutModal";
+import MagneticButton from "@/components/MagneticButton";
 
 const JewelryScene = dynamic(() => import("@/components/three/JewelryScene"), {
   ssr: false,
@@ -17,12 +19,13 @@ const JewelryScene = dynamic(() => import("@/components/three/JewelryScene"), {
 export default function ProductDetail({ product }: { product: Product }) {
   const [viewMode, setViewMode] = useState<"foto" | "3d">("foto");
   const [activeImage, setActiveImage] = useState(0);
-  const [wishlisted, setWishlisted] = useState(false);
   const [size, setSize] = useState(product.sizes[0]);
   const [material, setMaterial] = useState(product.materials[0]);
   const [quantity, setQuantity] = useState(1);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const { addItem, openCart } = useCart();
+  const { isWishlisted, toggle: toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product.id);
 
   const cartItem = {
     productId: product.id,
@@ -102,7 +105,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                   className="object-cover"
                 />
                 <button
-                  onClick={() => setWishlisted((v) => !v)}
+                  onClick={() => toggleWishlist(product)}
                   aria-label={
                     wishlisted ? "Hapus dari wishlist" : "Tambah ke wishlist"
                   }
@@ -251,12 +254,14 @@ export default function ProductDetail({ product }: { product: Product }) {
             >
               Tambah ke Keranjang
             </button>
-            <button
-              onClick={handleBuyNow}
-              className="flex-1 bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
-            >
-              Beli Sekarang
-            </button>
+            <MagneticButton className="flex-1">
+              <button
+                onClick={handleBuyNow}
+                className="w-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              >
+                Beli Sekarang
+              </button>
+            </MagneticButton>
           </div>
 
           <p className="mt-8 border-t hairline pt-6 text-xs leading-relaxed text-muted">

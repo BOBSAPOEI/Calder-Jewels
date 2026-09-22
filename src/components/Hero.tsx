@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { HERO_IMAGE } from "@/lib/products";
 import { luxuryEase } from "@/lib/motion";
+import MagneticButton from "./MagneticButton";
 
 const JewelryScene = dynamic(() => import("./three/JewelryScene"), {
   ssr: false,
@@ -68,18 +69,22 @@ export default function Hero() {
             transition={{ duration: 1.1, ease: luxuryEase, delay: 0.95 }}
             className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <Link
-              href="/products"
-              className="bg-white px-8 py-3.5 text-sm font-medium text-[#100e0b] transition-all duration-500 hover:opacity-85"
-            >
-              Jelajahi Koleksi
-            </Link>
-            <Link
-              href="#kategori"
-              className="border border-white/40 px-8 py-3.5 text-sm text-white transition-all duration-500 hover:border-white"
-            >
-              Lihat Kategori
-            </Link>
+            <MagneticButton>
+              <Link
+                href="/products"
+                className="block bg-white px-8 py-3.5 text-sm font-medium text-[#100e0b] transition-all duration-500 hover:opacity-85"
+              >
+                Jelajahi Koleksi
+              </Link>
+            </MagneticButton>
+            <MagneticButton>
+              <Link
+                href="#kategori"
+                className="block border border-white/40 px-8 py-3.5 text-sm text-white transition-all duration-500 hover:border-white"
+              >
+                Lihat Kategori
+              </Link>
+            </MagneticButton>
           </motion.div>
         </div>
 

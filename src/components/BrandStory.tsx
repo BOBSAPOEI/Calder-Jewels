@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
+import AnimatedCounter from "./AnimatedCounter";
 
 const STATS = [
   { value: "2019", label: "Mulai dari bengkel kecil" },
@@ -46,9 +47,10 @@ export default function BrandStory() {
         >
           {STATS.map((stat) => (
             <div key={stat.label} className="border-l-2 border-gold/40 pl-5">
-              <p className="font-display text-4xl text-gold-soft">
-                {stat.value}
-              </p>
+              <AnimatedCounter
+                value={stat.value}
+                className="font-display text-4xl text-gold-soft"
+              />
               <p className="mt-1 text-sm text-foreground/60">{stat.label}</p>
             </div>
           ))}

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
+import { useWishlist } from "@/lib/wishlist-context";
 
 const NAV_LINKS = [
   { href: "/", label: "Beranda" },
@@ -15,10 +17,13 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { count, openCart } = useCart();
+  const { count: wishlistCount } = useWishlist();
   const { user, profile, isAdmin, signOut } = useAuth();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   async function handleSignOut() {
     await signOut();
@@ -114,6 +119,21 @@ export default function Navbar() {
             )}
           </div>
 
+          <Link
+            href="/wishlist"
+            aria-label="Buka wishlist"
+            className="relative flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-blush-deep"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M12 20.5s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.3C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5 4 3.5 7.2-2.5 4.7-10 9.3-10 9.3Z" />
+            </svg>
+            {wishlistCount > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-blush-deep text-[10px] font-semibold text-white">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
+
           <button
             onClick={openCart}
             aria-label="Buka keranjang"
@@ -133,6 +153,11 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+
+      <motion.div
+        style={{ scaleX: progress }}
+        className="h-[2px] origin-left bg-gold"
+      />
 
       {mobileOpen && (
         <div className="border-b hairline bg-background px-6 py-4 md:hidden">

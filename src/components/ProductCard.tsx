@@ -6,10 +6,15 @@ import { motion } from "framer-motion";
 import { Product } from "@/lib/types";
 import { formatIDR } from "@/lib/products";
 import { useCart } from "@/lib/cart-context";
+import { useWishlist } from "@/lib/wishlist-context";
+import { useQuickView } from "@/lib/quickview-context";
 import { luxuryEase } from "@/lib/motion";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const { isWishlisted, toggle } = useWishlist();
+  const { open } = useQuickView();
+  const wishlisted = isWishlisted(product.id);
 
   function quickAdd(e: React.MouseEvent) {
     e.preventDefault();
@@ -23,6 +28,16 @@ export default function ProductCard({ product }: { product: Product }) {
       material: product.materials[0],
       quantity: 1,
     });
+  }
+
+  function handleWishlist(e: React.MouseEvent) {
+    e.preventDefault();
+    toggle(product);
+  }
+
+  function handleQuickView(e: React.MouseEvent) {
+    e.preventDefault();
+    open(product);
   }
 
   return (
@@ -43,16 +58,46 @@ export default function ProductCard({ product }: { product: Product }) {
           />
 
           <button
-            onClick={quickAdd}
-            className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center bg-foreground text-background opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-            aria-label={`Tambah ${product.name} ke keranjang`}
+            onClick={handleWishlist}
+            aria-label={wishlisted ? "Hapus dari wishlist" : "Tambah ke wishlist"}
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M6 6h15l-1.5 9h-12z" />
-              <path d="M6 6 5 3H2" />
-              <path d="M9.5 11v3M14.5 11v3" />
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill={wishlisted ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth="1.6"
+              className={wishlisted ? "text-blush-deep" : "text-foreground"}
+            >
+              <path d="M12 20.5s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.3C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5 4 3.5 7.2-2.5 4.7-10 9.3-10 9.3Z" />
             </svg>
           </button>
+
+          <div className="absolute bottom-3 right-3 flex flex-col gap-2 opacity-0 transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100">
+            <button
+              onClick={handleQuickView}
+              className="flex h-10 w-10 items-center justify-center bg-background text-foreground shadow-lg transition-colors hover:bg-foreground hover:text-background"
+              aria-label={`Lihat cepat ${product.name}`}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button
+              onClick={quickAdd}
+              className="flex h-10 w-10 items-center justify-center bg-foreground text-background shadow-lg transition-colors hover:opacity-85"
+              aria-label={`Tambah ${product.name} ke keranjang`}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M6 6h15l-1.5 9h-12z" />
+                <path d="M6 6 5 3H2" />
+                <path d="M9.5 11v3M14.5 11v3" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div className="pt-3">
