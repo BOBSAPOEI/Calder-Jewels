@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
+import { useAuth } from "@/lib/auth-context";
 
 const NAV_LINKS = [
   { href: "/", label: "Beranda" },
@@ -13,7 +15,16 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { count, openCart } = useCart();
+  const { user, profile, isAdmin, signOut } = useAuth();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+
+  async function handleSignOut() {
+    await signOut();
+    setAccountOpen(false);
+    router.refresh();
+  }
 
   return (
     <header className="sticky top-0 z-40">
@@ -53,23 +64,74 @@ export default function Navbar() {
           ))}
         </div>
 
-        <button
-          onClick={openCart}
-          aria-label="Buka keranjang"
-          className="relative flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-gold-soft"
-        >
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M6 6h15l-1.5 9h-12z" />
-            <path d="M6 6 5 3H2" />
-            <circle cx="9.5" cy="20" r="1" fill="currentColor" stroke="none" />
-            <circle cx="17.5" cy="20" r="1" fill="currentColor" stroke="none" />
-          </svg>
-          {count > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">
-              {count}
-            </span>
-          )}
-        </button>
+        <div className="flex items-center gap-1">
+          <div className="relative">
+            {user ? (
+              <>
+                <button
+                  onClick={() => setAccountOpen((v) => !v)}
+                  aria-label="Akun"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background"
+                >
+                  {(profile?.full_name || profile?.email || "U")
+                    .charAt(0)
+                    .toUpperCase()}
+                </button>
+                {accountOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-48 border border-foreground/10 bg-background py-2 shadow-lg">
+                    <p className="truncate px-4 py-1.5 text-xs text-muted">
+                      {profile?.full_name || profile?.email || profile?.phone}
+                    </p>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-4 py-2 text-sm text-foreground hover:bg-surface"
+                      >
+                        Dashboard Admin
+                      </Link>
+                    )}
+                    <button
+                      onClick={handleSignOut}
+                      className="block w-full px-4 py-2 text-left text-sm text-foreground hover:bg-surface"
+                    >
+                      Keluar
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <Link
+                href="/login"
+                aria-label="Masuk"
+                className="flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-gold-soft"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M20 21a8 8 0 1 0-16 0" />
+                  <circle cx="12" cy="8" r="4.5" />
+                </svg>
+              </Link>
+            )}
+          </div>
+
+          <button
+            onClick={openCart}
+            aria-label="Buka keranjang"
+            className="relative flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-gold-soft"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M6 6h15l-1.5 9h-12z" />
+              <path d="M6 6 5 3H2" />
+              <circle cx="9.5" cy="20" r="1" fill="currentColor" stroke="none" />
+              <circle cx="17.5" cy="20" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            {count > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">
+                {count}
+              </span>
+            )}
+          </button>
+        </div>
       </nav>
 
       {mobileOpen && (
