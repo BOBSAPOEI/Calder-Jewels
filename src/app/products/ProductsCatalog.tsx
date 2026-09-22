@@ -7,8 +7,7 @@ import { useCatalog } from "@/lib/use-catalog";
 import { ProductCategory } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 
-const CATEGORY_FILTERS: (ProductCategory | "Semua" | "Baru")[] = [
-  "Semua",
+const VALID_CATEGORIES: (ProductCategory | "Baru")[] = [
   "Baru",
   "Cincin",
   "Kalung",
@@ -25,12 +24,12 @@ const SORT_OPTIONS = [
 
 export default function ProductsCatalog() {
   const searchParams = useSearchParams();
-  const initialCategory = (searchParams.get("category") as ProductCategory | "Baru") || "Semua";
   const { products: catalog } = useCatalog();
 
-  const [category, setCategory] = useState<ProductCategory | "Semua" | "Baru">(
-    CATEGORY_FILTERS.includes(initialCategory) ? initialCategory : "Semua"
-  );
+  const categoryParam = searchParams.get("category") as ProductCategory | "Baru" | null;
+  const category: ProductCategory | "Semua" | "Baru" =
+    categoryParam && VALID_CATEGORIES.includes(categoryParam) ? categoryParam : "Semua";
+
   const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]["value"]>("featured");
 
   const products = useMemo(() => {
@@ -61,23 +60,7 @@ export default function ProductsCatalog() {
         </p>
       </div>
 
-      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-b hairline pb-6 sm:flex-row">
-        <div className="flex flex-wrap justify-center gap-2">
-          {CATEGORY_FILTERS.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat)}
-              className={`px-4 py-2 text-xs font-medium transition-colors ${
-                category === cat
-                  ? "bg-foreground text-background"
-                  : "border border-foreground/15 text-foreground/70 hover:border-foreground/40"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
+      <div className="mt-10 flex items-center justify-end border-b hairline pb-6">
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as typeof sort)}
