@@ -49,12 +49,16 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: luxuryEase, delay: i * 0.15 }}
-            className="glass-panel p-6"
+            whileHover={{ y: -6 }}
+            className="glass-panel relative overflow-hidden p-6 transition-shadow duration-500 hover:shadow-[0_20px_40px_-16px_rgba(22,20,15,0.15)]"
           >
-            <blockquote className="text-sm leading-relaxed text-foreground/80">
+            <span className="pointer-events-none absolute -right-2 -top-4 font-display text-8xl text-gold/10">
+              &rdquo;
+            </span>
+            <blockquote className="relative text-sm leading-relaxed text-foreground/80">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
-            <figcaption className="mt-5 text-sm">
+            <figcaption className="relative mt-5 text-sm">
               <span className="font-medium text-foreground">{t.name}</span>
               <span className="text-muted"> · {t.context}</span>
             </figcaption>

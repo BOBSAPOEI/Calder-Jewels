@@ -46,9 +46,10 @@ export default function ProductCard({ product }: { product: Product }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 1, ease: luxuryEase }}
+      whileHover={{ y: -6 }}
     >
       <Link href={`/products/${product.slug}`} className="group block">
-        <div className="relative aspect-square overflow-hidden bg-surface">
+        <div className="relative aspect-square overflow-hidden bg-surface shadow-[0_0_0_1px_rgba(0,0,0,0.04)] transition-shadow duration-500 group-hover:shadow-[0_20px_40px_-12px_rgba(22,20,15,0.18)]">
           <Image
             src={product.images[0]}
             alt={product.name}

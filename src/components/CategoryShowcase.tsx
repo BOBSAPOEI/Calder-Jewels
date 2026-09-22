@@ -43,11 +43,15 @@ export default function CategoryShowcase() {
                     sizes="(min-width: 1024px) 25vw, 50vw"
                     className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                   />
+                  <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full" />
                 </div>
-                <div className="mt-3 text-center">
+                <div className="mt-3 flex items-center justify-center gap-1.5 text-center">
                   <h3 className="font-display text-lg text-foreground">
                     {cat.name}
                   </h3>
+                  <span className="translate-x-0 text-gold-soft opacity-0 transition-all duration-500 ease-out group-hover:translate-x-1 group-hover:opacity-100">
+                    →
+                  </span>
                 </div>
               </Link>
             </motion.div>

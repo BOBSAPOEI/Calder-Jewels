@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
+import FloatingParticles from "./FloatingParticles";
 
 const JewelryScene = dynamic(() => import("./three/JewelryScene"), {
   ssr: false,
@@ -30,6 +31,7 @@ export default function Hero() {
           transition={{ duration: 32, repeat: Infinity, ease: "easeInOut", delay: 4 }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/60" />
+        <FloatingParticles />
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 pt-28 pb-16 lg:grid-cols-2 lg:pt-32 lg:px-8">
