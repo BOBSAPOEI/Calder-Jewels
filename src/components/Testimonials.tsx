@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { luxuryEase } from "@/lib/motion";
 
 const TESTIMONIALS = [
   {
@@ -24,24 +25,30 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
-      <div className="mb-12 flex flex-col items-center text-center">
+    <section className="mx-auto max-w-7xl px-6 py-28 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 1, ease: luxuryEase }}
+        className="mb-14 flex flex-col items-center text-center"
+      >
         <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
           Dari Chat WhatsApp
         </p>
         <h2 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
           Kata yang Sudah Order
         </h2>
-      </div>
+      </motion.div>
 
       <div className="grid gap-6 sm:grid-cols-3">
         {TESTIMONIALS.map((t, i) => (
           <motion.figure
             key={t.name}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.1, ease: luxuryEase, delay: i * 0.15 }}
             className="glass-panel p-6"
           >
             <blockquote className="text-sm leading-relaxed text-foreground/80">

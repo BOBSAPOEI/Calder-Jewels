@@ -45,9 +45,10 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm text-foreground/75 transition-colors hover:text-foreground"
+              className="group relative text-sm text-foreground/75 transition-colors duration-500 hover:text-foreground"
             >
               {link.label}
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-foreground transition-all duration-500 ease-out group-hover:w-full" />
             </Link>
           ))}
         </div>

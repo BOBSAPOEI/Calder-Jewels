@@ -18,7 +18,7 @@ export default function FeaturedProducts() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
+    <section className="mx-auto max-w-7xl px-6 py-28 lg:px-8">
       <div className="mb-10 flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">

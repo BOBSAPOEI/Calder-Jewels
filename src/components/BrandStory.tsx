@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { luxuryEase } from "@/lib/motion";
 
 const STATS = [
   { value: "2019", label: "Mulai dari bengkel kecil" },
@@ -10,13 +11,13 @@ const STATS = [
 
 export default function BrandStory() {
   return (
-    <section className="border-y hairline bg-surface py-24">
+    <section className="border-y hairline bg-surface py-28">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1.2, ease: luxuryEase }}
         >
           <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
             Kenapa Calder
@@ -37,10 +38,10 @@ export default function BrandStory() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1.2, ease: luxuryEase, delay: 0.15 }}
           className="flex flex-col justify-center gap-8 sm:flex-row sm:gap-6 lg:flex-col lg:gap-8"
         >
           {STATS.map((stat) => (
