@@ -99,6 +99,13 @@ export default function Navbar() {
                     <p className="truncate px-4 py-1.5 text-xs text-muted">
                       {profile?.full_name || profile?.email || profile?.phone}
                     </p>
+                    <Link
+                      href="/profile"
+                      onClick={() => setAccountOpen(false)}
+                      className="block px-4 py-2 text-sm text-foreground hover:bg-surface"
+                    >
+                      Profil Saya
+                    </Link>
                     {isAdmin && (
                       <>
                         <Link
