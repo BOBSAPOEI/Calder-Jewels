@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { href: "/products?category=Kalung", label: "Kalung" },
   { href: "/products?category=Gelang", label: "Gelang" },
   { href: "/products?category=Anting", label: "Anting" },
-  { href: "/stores", label: "Toko Kami" },
 ];
 
 export default function Navbar() {
@@ -72,6 +71,17 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1">
+          <Link
+            href="/stores"
+            className="hidden items-center gap-1.5 px-2 text-sm text-foreground/75 transition-colors hover:text-foreground sm:flex"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <circle cx="12" cy="11" r="2.5" />
+              <path d="M12 21s7-6.2 7-11.2C19 5.9 15.9 3 12 3S5 5.9 5 9.8C5 14.8 12 21 12 21Z" />
+            </svg>
+            Toko Kami
+          </Link>
+
           <div className="relative">
             {user ? (
               <>
@@ -183,6 +193,17 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/stores"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-1.5 text-sm text-foreground/80"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <circle cx="12" cy="11" r="2.5" />
+                <path d="M12 21s7-6.2 7-11.2C19 5.9 15.9 3 12 3S5 5.9 5 9.8C5 14.8 12 21 12 21Z" />
+              </svg>
+              Toko Kami
+            </Link>
           </div>
         </div>
       )}
