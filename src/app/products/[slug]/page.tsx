@@ -1,11 +1,14 @@
 import { notFound } from "next/navigation";
-import { PRODUCTS, getProductBySlug, getRelatedProducts } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
+import { PRODUCTS } from "@/lib/products";
 import ProductDetail from "./ProductDetail";
 import ProductCard from "@/components/ProductCard";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
+
+export const dynamicParams = true;
 
 export async function generateMetadata({
   params,
@@ -13,7 +16,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const catalog = await getCatalog();
+  const product = catalog.find((p) => p.slug === slug);
   return { title: product ? `${product.name} — Calder Jewels` : "Produk" };
 }
 
@@ -23,10 +27,13 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const catalog = await getCatalog();
+  const product = catalog.find((p) => p.slug === slug);
   if (!product) notFound();
 
-  const related = getRelatedProducts(product);
+  const related = catalog
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 4);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">

@@ -88,13 +88,22 @@ export default function Navbar() {
                       {profile?.full_name || profile?.email || profile?.phone}
                     </p>
                     {isAdmin && (
-                      <Link
-                        href="/admin"
-                        onClick={() => setAccountOpen(false)}
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-surface"
-                      >
-                        Dashboard Admin
-                      </Link>
+                      <>
+                        <Link
+                          href="/admin"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-4 py-2 text-sm text-foreground hover:bg-surface"
+                        >
+                          Dashboard Admin
+                        </Link>
+                        <Link
+                          href="/admin/products"
+                          onClick={() => setAccountOpen(false)}
+                          className="block px-4 py-2 text-sm text-foreground hover:bg-surface"
+                        >
+                          Kelola Produk
+                        </Link>
+                      </>
                     )}
                     <button
                       onClick={handleSignOut}

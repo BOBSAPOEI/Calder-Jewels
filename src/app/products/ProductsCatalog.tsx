@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { PRODUCTS } from "@/lib/products";
+import { useCatalog } from "@/lib/use-catalog";
 import { ProductCategory } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 
@@ -25,6 +25,7 @@ const SORT_OPTIONS = [
 export default function ProductsCatalog() {
   const searchParams = useSearchParams();
   const initialCategory = (searchParams.get("category") as ProductCategory) || "Semua";
+  const { products: catalog } = useCatalog();
 
   const [category, setCategory] = useState<ProductCategory | "Semua">(
     CATEGORY_FILTERS.includes(initialCategory) ? initialCategory : "Semua"
@@ -32,7 +33,7 @@ export default function ProductsCatalog() {
   const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]["value"]>("featured");
 
   const products = useMemo(() => {
-    let list = [...PRODUCTS];
+    let list = [...catalog];
     if (category !== "Semua") {
       list = list.filter((p) => p.category === category);
     }
@@ -40,7 +41,7 @@ export default function ProductsCatalog() {
     if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     if (sort === "newest") list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
     return list;
-  }, [category, sort]);
+  }, [catalog, category, sort]);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -52,8 +53,8 @@ export default function ProductsCatalog() {
           Semua Perhiasan
         </h1>
         <p className="mt-3 max-w-lg text-sm text-muted">
-          12 desain yang masih kami produksi. Stok kadang habis — kalau
-          ukuran yang kamu mau nggak ada, chat aja, bisa kami buatkan.
+          {catalog.length} desain yang masih kami produksi. Stok kadang habis
+          — kalau ukuran yang kamu mau nggak ada, chat aja, bisa kami buatkan.
         </p>
       </div>
 

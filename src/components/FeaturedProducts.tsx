@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { PRODUCTS } from "@/lib/products";
+import { useMemo, useRef } from "react";
+import { useCatalog } from "@/lib/use-catalog";
 import ProductCard from "./ProductCard";
 
 export default function FeaturedProducts() {
-  const featured = PRODUCTS.filter((p) => p.isFeatured).slice(0, 8);
+  const { products: catalog } = useCatalog();
+  const featured = useMemo(() => {
+    const marked = catalog.filter((p) => p.isFeatured);
+    return (marked.length > 0 ? marked : catalog).slice(0, 8);
+  }, [catalog]);
   const trackRef = useRef<HTMLDivElement>(null);
 
   function scrollByCards(direction: 1 | -1) {

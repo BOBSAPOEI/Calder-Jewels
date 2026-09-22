@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useWishlist } from "@/lib/wishlist-context";
-import { getProductBySlug } from "@/lib/products";
+import { useCatalog } from "@/lib/use-catalog";
 import ProductCard from "@/components/ProductCard";
 
 export default function WishlistPage() {
   const { items } = useWishlist();
+  const { products: catalog } = useCatalog();
   const products = items
-    .map((item) => getProductBySlug(item.slug))
+    .map((item) => catalog.find((p) => p.slug === item.slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (

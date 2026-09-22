@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { PRODUCTS } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
 
 export const metadata = { title: "Admin — Calder Jewels" };
 export const dynamic = "force-dynamic";
@@ -45,17 +46,29 @@ export default async function AdminPage() {
     .select("id, full_name, email, phone, role, created_at")
     .order("created_at", { ascending: false });
 
+  const catalog = await getCatalog();
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-      <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
-        Admin
-      </p>
-      <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
-        Dashboard
-      </h1>
-      <p className="mt-2 text-sm text-muted">
-        Masuk sebagai {profile.full_name || profile.email}.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
+            Admin
+          </p>
+          <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
+            Dashboard
+          </h1>
+          <p className="mt-2 text-sm text-muted">
+            Masuk sebagai {profile.full_name || profile.email}.
+          </p>
+        </div>
+        <Link
+          href="/admin/products"
+          className="bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+        >
+          Kelola Produk
+        </Link>
+      </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-3">
         <div className="border border-foreground/10 p-6">
@@ -64,12 +77,12 @@ export default async function AdminPage() {
           </p>
           <p className="mt-1 text-sm text-muted">Total pengguna terdaftar</p>
         </div>
-        <div className="border border-foreground/10 p-6">
+        <Link href="/admin/products" className="border border-foreground/10 p-6 transition-colors hover:border-foreground/30">
           <p className="text-3xl font-display text-foreground">
-            {PRODUCTS.length}
+            {catalog.length}
           </p>
-          <p className="mt-1 text-sm text-muted">Produk di katalog</p>
-        </div>
+          <p className="mt-1 text-sm text-muted">Produk di katalog →</p>
+        </Link>
         <div className="border border-foreground/10 p-6">
           <p className="text-3xl font-display text-foreground">
             {users?.filter((u) => u.role === "admin").length ?? 0}
