@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import StoresFinder from "./StoresFinder";
 
 export const metadata: Metadata = {
-  title: "Temukan Toko Kami — Calder Jewels",
+  title: "Bengkel Kami — Calder Jewels",
   description:
-    "Kunjungi butik Calder Jewels terdekat untuk lihat dan coba koleksi langsung.",
+    "Satu bengkel sekaligus showroom di Surabaya. Kabari lewat WhatsApp dulu sebelum mampir.",
 };
 
 export default function StoresPage() {

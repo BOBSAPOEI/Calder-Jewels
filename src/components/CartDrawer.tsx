@@ -54,7 +54,7 @@ export default function CartDrawer() {
                   <div className="flex h-full flex-col items-center justify-center text-center text-muted">
                     <p>Keranjang kamu masih kosong.</p>
                     <p className="mt-1 text-sm">
-                      Jelajahi koleksi dan temukan favoritmu.
+                      Belum masukin apa-apa nih, cek koleksinya dulu.
                     </p>
                   </div>
                 ) : (

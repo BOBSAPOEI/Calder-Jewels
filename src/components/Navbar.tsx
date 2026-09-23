@@ -36,7 +36,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40">
       <div className="bg-blush py-2 text-center text-xs font-medium tracking-wide text-white">
-        Gratis ongkir untuk pembelian pertama — pakai kode{" "}
+        Order pertama? Ongkir kami tanggung — pakai kode{" "}
         <span className="font-semibold">CALDER10</span>
       </div>
       <div className="border-b hairline bg-background">

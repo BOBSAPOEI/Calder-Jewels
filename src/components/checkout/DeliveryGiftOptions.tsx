@@ -88,7 +88,7 @@ export default function DeliveryGiftOptions({
             />
             <div>
               <p className="text-sm font-medium text-foreground">
-                Luxury Gift Wrapping
+                Bungkus Kado
               </p>
               <p className="mt-0.5 text-xs text-muted">
                 Kotak beludru + pita satin, kartu ucapan tulis tangan.

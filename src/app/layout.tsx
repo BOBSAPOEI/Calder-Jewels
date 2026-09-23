@@ -24,9 +24,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Calder Jewels — Fine Jewelry",
+  title: "Calder Jewels — Bengkel Perhiasan Surabaya",
   description:
-    "Calder Jewels menghadirkan perhiasan modern bergaya timeless — cincin, kalung, gelang, dan anting dengan kualitas premium.",
+    "Bengkel perhiasan kecil di Surabaya sejak 2019. Cincin, kalung, gelang, anting — dikerjakan 2 pengrajin tetap, difoto sebelum dikirim.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
