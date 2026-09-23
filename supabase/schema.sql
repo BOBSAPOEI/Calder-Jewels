@@ -19,15 +19,27 @@ create policy "Users can view own profile"
   on public.profiles for select
   using (auth.uid() = id);
 
+-- Helper to check admin status without RLS recursion: a policy on
+-- public.profiles that queries public.profiles directly inside its own
+-- USING clause causes Postgres error 42P17 ("infinite recursion detected
+-- in policy"). A security definer function bypasses RLS for its internal
+-- query, breaking the recursion.
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (
+    select 1 from public.profiles where id = auth.uid() and role = 'admin'
+  );
+$$;
+
 -- Admins can read every profile (used by /admin dashboard)
 create policy "Admins can view all profiles"
   on public.profiles for select
-  using (
-    exists (
-      select 1 from public.profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Users can update their own profile (e.g. full_name), but not their role
 create policy "Users can update own profile"
@@ -62,3 +74,10 @@ create trigger on_auth_user_created
 
 -- 3. Promote your own account to admin after you sign up once, e.g.:
 -- update public.profiles set role = 'admin' where email = 'you@example.com';
+
+-- If you signed up BEFORE running this script, the trigger above didn't
+-- exist yet and no profile row was created for you. Back it in manually
+-- (find your id/email via `select id, email from auth.users;`), e.g.:
+-- insert into public.profiles (id, email, role)
+-- values ('<id from auth.users>', 'you@example.com', 'admin')
+-- on conflict (id) do update set role = 'admin';
