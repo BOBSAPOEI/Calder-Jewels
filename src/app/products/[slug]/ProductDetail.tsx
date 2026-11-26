@@ -11,6 +11,8 @@ import { useCart } from "@/lib/cart-context";
 import { useWishlist } from "@/lib/wishlist-context";
 import CheckoutModal from "@/components/CheckoutModal";
 import MagneticButton from "@/components/MagneticButton";
+import Accordion from "@/components/Accordion";
+import { SHIPPING_POINTS, CARE_POINTS } from "@/lib/service-info";
 
 const JewelryScene = dynamic(() => import("@/components/three/JewelryScene"), {
   ssr: false,
@@ -264,10 +266,51 @@ export default function ProductDetail({ product }: { product: Product }) {
             </MagneticButton>
           </div>
 
-          <p className="mt-8 border-t hairline pt-6 text-xs leading-relaxed text-muted">
-            Tukar ukuran gratis dalam 14 hari kalau kurang pas. Dikirim pakai
-            asuransi, dan kami foto barangnya dulu sebelum masuk paket.
-          </p>
+          <div className="mt-10">
+            <Accordion
+              items={[
+                {
+                  title: "Detail Produk",
+                  content: (
+                    <ul className="flex flex-col gap-1.5">
+                      <li>Kategori: {product.category}</li>
+                      <li>Pilihan material: {product.materials.join(", ")}</li>
+                      <li>Ukuran tersedia: {product.sizes.join(", ")}</li>
+                      <li>Dikerjakan tangan di bengkel kami di Surabaya.</li>
+                    </ul>
+                  ),
+                },
+                {
+                  title: "Pengiriman & Tukar Ukuran",
+                  content: (
+                    <>
+                      <ul className="flex flex-col gap-1.5">
+                        {SHIPPING_POINTS.map((p) => (
+                          <li key={p}>{p}</li>
+                        ))}
+                      </ul>
+                      <Link
+                        href="/bantuan#ukuran"
+                        className="mt-3 inline-block text-foreground underline underline-offset-4"
+                      >
+                        Lihat panduan ukuran
+                      </Link>
+                    </>
+                  ),
+                },
+                {
+                  title: "Perawatan",
+                  content: (
+                    <ul className="flex flex-col gap-1.5">
+                      {CARE_POINTS.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  ),
+                },
+              ]}
+            />
+          </div>
         </div>
       </div>
 

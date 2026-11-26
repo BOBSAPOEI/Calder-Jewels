@@ -1,12 +1,48 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { useWishlist } from "@/lib/wishlist-context";
+import { luxuryEase } from "@/lib/motion";
+
+const MEGA_COLUMNS = [
+  {
+    title: "Kategori",
+    links: [
+      { href: "/products?category=Cincin", label: "Cincin" },
+      { href: "/products?category=Kalung", label: "Kalung" },
+      { href: "/products?category=Gelang", label: "Gelang" },
+      { href: "/products?category=Anting", label: "Anting" },
+    ],
+  },
+  {
+    title: "Mulai dari sini",
+    links: [
+      { href: "/products?category=Baru", label: "Baru tiba" },
+      { href: "/products", label: "Semua koleksi" },
+      { href: "/bantuan#ukuran", label: "Panduan ukuran" },
+      { href: "/stores", label: "Mampir ke bengkel" },
+    ],
+  },
+];
+
+const MEGA_FEATURES = [
+  {
+    href: "/products?category=Kalung",
+    image: "/images/products/necklace-halo-velvet.jpeg",
+    label: "Koleksi Halo",
+  },
+  {
+    href: "/products?category=Cincin",
+    image: "/images/products/ring-blue-cushion-black.jpeg",
+    label: "Cincin statement",
+  },
+];
 
 const NAV_LINKS = [
   { href: "/products?category=Baru", label: "Baru" },
@@ -24,6 +60,7 @@ export default function Navbar() {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
@@ -39,7 +76,10 @@ export default function Navbar() {
         Order pertama? Ongkir kami tanggung — pakai kode{" "}
         <span className="font-semibold">CALDER10</span>
       </div>
-      <div className="border-b hairline bg-background">
+      <div
+        className="relative border-b hairline bg-background"
+        onMouseLeave={() => setMegaOpen(false)}
+      >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
         <div className="flex items-center gap-4 md:gap-10">
           <button
@@ -61,6 +101,9 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
+                onMouseEnter={() => setMegaOpen(link.label === "Koleksi")}
+                onFocus={() => setMegaOpen(link.label === "Koleksi")}
+                onClick={() => setMegaOpen(false)}
                 className="group relative text-sm text-foreground/75 transition-colors duration-500 hover:text-foreground"
               >
                 {link.label}
@@ -181,6 +224,64 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+
+      <AnimatePresence>
+        {megaOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45, ease: luxuryEase }}
+            className="absolute inset-x-0 top-full hidden border-b hairline bg-background shadow-[0_30px_60px_-30px_rgba(22,20,15,0.25)] md:block"
+          >
+            <div className="mx-auto grid max-w-7xl grid-cols-[1fr_1fr_2fr] gap-12 px-6 py-12 lg:px-8">
+              {MEGA_COLUMNS.map((col) => (
+                <div key={col.title}>
+                  <p className="text-[11px] uppercase tracking-[0.3em] text-muted">
+                    {col.title}
+                  </p>
+                  <ul className="mt-5 flex flex-col gap-3">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <Link
+                          href={l.href}
+                          onClick={() => setMegaOpen(false)}
+                          className="font-display text-lg text-foreground/80 transition-colors hover:text-foreground"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <div className="grid grid-cols-2 gap-6">
+                {MEGA_FEATURES.map((f) => (
+                  <Link
+                    key={f.label}
+                    href={f.href}
+                    onClick={() => setMegaOpen(false)}
+                    className="group block"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+                      <Image
+                        src={f.image}
+                        alt={f.label}
+                        fill
+                        sizes="20vw"
+                        className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="mt-3 text-[11px] uppercase tracking-[0.25em] text-foreground">
+                      {f.label}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <motion.div
         style={{ scaleX: progress }}
