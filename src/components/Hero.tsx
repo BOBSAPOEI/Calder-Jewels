@@ -1,15 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
 import FloatingParticles from "./FloatingParticles";
-
-const JewelryScene = dynamic(() => import("./three/JewelryScene"), {
-  ssr: false,
-});
 
 export default function Hero() {
   return (
@@ -34,7 +30,7 @@ export default function Hero() {
         <FloatingParticles />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 pt-28 pb-16 lg:grid-cols-2 lg:pt-32 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 pt-10 pb-16 lg:grid-cols-2 lg:pt-32 lg:px-8">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -88,15 +84,34 @@ export default function Hero() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.6, delay: 0.5, ease: luxuryEase }}
-          className="relative order-first h-[320px] sm:h-[420px] lg:order-none lg:h-[560px]"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.6, delay: 0.3, ease: luxuryEase }}
+          className="relative order-first mx-auto w-full max-w-md lg:order-none lg:max-w-none"
         >
-          <JewelryScene variant="ring" className="h-full w-full" />
-          <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-[11px] uppercase tracking-[0.25em] text-muted/60">
-            Seret untuk memutar
-          </p>
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+            <motion.div
+              initial={{ scale: 1.15 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 3.2, ease: luxuryEase }}
+              className="absolute inset-0"
+            >
+              <Image
+                src="/images/products/ring-solitaire-vertical.jpeg"
+                alt="Cincin solitaire Calder"
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 90vw"
+                className="object-cover"
+              />
+            </motion.div>
+          </div>
+          <div className="mt-4 flex items-baseline justify-between text-[11px] uppercase tracking-[0.3em] text-muted">
+            <span>Eternal Solitaire</span>
+            <Link href="/products/eternal-solitaire-ring" className="text-foreground underline-offset-4 hover:underline">
+              Lihat detail
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

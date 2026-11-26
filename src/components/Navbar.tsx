@@ -35,13 +35,13 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-blush py-2 text-center text-xs font-medium tracking-wide text-white">
+      <div className="bg-foreground px-4 py-2 text-center text-[10px] uppercase tracking-[0.12em] text-background/90 sm:text-[11px] sm:tracking-[0.2em]">
         Order pertama? Ongkir kami tanggung — pakai kode{" "}
         <span className="font-semibold">CALDER10</span>
       </div>
       <div className="border-b hairline bg-background">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-        <div className="flex items-center gap-10">
+        <div className="flex items-center gap-4 md:gap-10">
           <button
             className="flex h-9 w-9 items-center justify-center text-foreground md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
@@ -52,7 +52,7 @@ export default function Navbar() {
             </svg>
           </button>
 
-          <Link href="/" className="font-display text-xl tracking-wide text-foreground">
+          <Link href="/" className="whitespace-nowrap font-display text-xl tracking-wide text-foreground">
             Calder <span className="text-gradient-gold">Jewels</span>
           </Link>
 

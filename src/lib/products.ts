@@ -27,7 +27,7 @@ const IMG = {
 export const HERO_IMAGE = IMG.heroHand;
 
 export const CATEGORIES: { name: ProductCategory; image: string; description: string }[] = [
-  { name: "Cincin", image: IMG.ringSolitaire, description: "Buat lamaran, kawinan, atau harian" },
+  { name: "Cincin", image: IMG.ringSapphireWhite, description: "Buat lamaran, kawinan, atau harian" },
   { name: "Kalung", image: IMG.necklaceFeatherRose, description: "Dari yang tipis sampai yang nyolok" },
   { name: "Gelang", image: IMG.braceletTurquoise, description: "Enak dipakai tiap hari, nggak ribet" },
   { name: "Anting", image: IMG.earringPaveHoopLarge, description: "Stud kecil sampai hoop besar" },

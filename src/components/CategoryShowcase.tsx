@@ -35,7 +35,7 @@ export default function CategoryShowcase() {
               transition={{ duration: 1.1, ease: luxuryEase, delay: i * 0.12 }}
             >
               <Link href={`/products?category=${cat.name}`} className="group block">
-                <div className="relative aspect-square overflow-hidden bg-background">
+                <div className="relative aspect-[3/4] overflow-hidden bg-background">
                   <Image
                     src={cat.image}
                     alt={cat.name}
@@ -45,8 +45,8 @@ export default function CategoryShowcase() {
                   />
                   <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full" />
                 </div>
-                <div className="mt-3 flex items-center justify-center gap-1.5 text-center">
-                  <h3 className="font-display text-lg text-foreground">
+                <div className="mt-4 flex items-center justify-center gap-1.5 text-center">
+                  <h3 className="text-xs uppercase tracking-[0.3em] text-foreground">
                     {cat.name}
                   </h3>
                   <span className="translate-x-0 text-gold-soft opacity-0 transition-all duration-500 ease-out group-hover:translate-x-1 group-hover:opacity-100">
