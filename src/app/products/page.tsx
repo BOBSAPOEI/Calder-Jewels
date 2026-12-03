@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import ProductsCatalog from "./ProductsCatalog";
 
 export const metadata = {
-  title: "Koleksi — Calder Jewels",
+  title: "Koleksi",
 };
 
 export default function ProductsPage() {

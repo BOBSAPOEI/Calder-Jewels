@@ -12,7 +12,7 @@ export default function EditorialCampaign() {
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section ref={ref} className="relative h-[85vh] min-h-[520px] overflow-hidden">
+    <section ref={ref} className="relative h-[90vh] min-h-[560px] overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-[-10%_0]">
         <Image
           src="/images/products/necklace-halo-velvet.jpeg"
@@ -33,20 +33,27 @@ export default function EditorialCampaign() {
           className="max-w-md text-white"
         >
           <p className="text-[11px] uppercase tracking-[0.35em] text-white/80">
-            Koleksi Halo
+            Kampanye Musim Ini · Heritage
           </p>
-          <h2 className="mt-4 font-display text-4xl leading-[1.1] sm:text-5xl">
-            Satu batu, dipoles sampai kelihatan dari seberang meja
+          <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+            Satu batu,
+            <br />
+            <em className="italic">seribu cahaya</em>
           </h2>
-          <Link
-            href="/products?category=Kalung"
-            className="group mt-8 inline-flex items-center gap-3 text-sm tracking-wide"
-          >
-            <span className="border-b border-white/60 pb-1 transition-colors group-hover:border-white">
-              Lihat kalungnya
-            </span>
-            <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/80">
+            Dipoles tiga tahap sampai kilaunya terlihat dari seberang meja makan malam.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-6">
+            <Link href="/collections/heritage" className="btn-light">
+              Temukan Kampanye
+            </Link>
+            <Link
+              href="/products?category=Kalung"
+              className="link-underline text-[11px] font-semibold uppercase tracking-[0.22em]"
+            >
+              Belanja kalung
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -2,19 +2,21 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f4efe7;
-  --foreground: #16140f;
-  --muted: #726c63;
-  --gold: #a9824f;
-  --gold-soft: #8a6a3d;
-  --blush: #e0a3a8;
-  --blush-deep: #c9747c;
-  --panel-border: rgba(22, 20, 15, 0.1);
+  --surface: #f6f3ee;
+  --surface-deep: #ece6dc;
+  --foreground: #111111;
+  --muted: #6f6a63;
+  --gold: #b0905c;
+  --gold-soft: #8c6d3f;
+  --blush: #e7c6c2;
+  --blush-deep: #b45c64;
+  --panel-border: rgba(17, 17, 17, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-deep: var(--surface-deep);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-gold: var(--gold);
@@ -37,18 +39,19 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: 0.005em;
 }
 
 .font-display {
   font-family: var(--font-playfair), serif;
-  font-weight: 600;
-  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .glass-panel {
   background: var(--background);
   border: 1px solid var(--panel-border);
-  box-shadow: 0 1px 3px rgba(22, 20, 15, 0.05);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.05);
 }
 
 .text-gradient-gold {
@@ -63,25 +66,143 @@ body {
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--foreground);
   color: #ffffff;
 }
 
+@layer components {
+/* ---------- Type helpers ---------- */
+.eyebrow {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-outline,
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+.btn-primary {
+  background: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--foreground);
+}
+.btn-primary:hover {
+  background: #2b2b2b;
+}
+.btn-outline {
+  border: 1px solid var(--foreground);
+  color: var(--foreground);
+}
+.btn-outline:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+.btn-light {
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid #ffffff;
+}
+.btn-light:hover {
+  background: transparent;
+  color: #ffffff;
+}
+.btn-primary:disabled,
+.btn-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.2rem;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after {
+  animation: underline-swipe 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+}
+
+@keyframes underline-swipe {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  46% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+@layer components {
+/* ---------- Forms ---------- */
 .input-field {
-  background: var(--surface);
+  background: var(--background);
   border: 1px solid var(--panel-border);
-  border-radius: 0.375rem;
-  padding: 0.65rem 0.9rem;
+  border-radius: 0;
+  padding: 0.75rem 0.95rem;
   font-size: 0.875rem;
   color: var(--foreground);
   outline: none;
   transition: border-color 0.2s ease;
 }
-
 .input-field::placeholder {
-  color: rgba(22, 20, 15, 0.35);
+  color: rgba(17, 17, 17, 0.35);
+}
+.input-field:focus {
+  border-color: var(--foreground);
 }
 
-.input-field:focus {
-  border-color: var(--gold);
+/* ---------- Misc utilities ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+.sparkle {
+  animation: sparkle 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .sparkle {
+    animation: none;
+  }
 }

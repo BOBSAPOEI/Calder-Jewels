@@ -1,5 +1,7 @@
 "use client";
 
+import { lineKey } from "@/lib/cart-context";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CartItem } from "@/lib/types";
@@ -55,7 +57,7 @@ export default function OrderSuccess({
         <p className="text-xs uppercase tracking-wide text-muted">Struk Digital</p>
         <ul className="mt-3 flex flex-col gap-2 text-sm text-foreground/80">
           {items.map((item) => (
-            <li key={`${item.productId}-${item.size}-${item.material}`} className="flex justify-between">
+            <li key={lineKey(item)} className="flex justify-between">
               <span>
                 {item.name} x{item.quantity}
               </span>

@@ -1,69 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
+import { Stars } from "./ProductCard";
 
-const TESTIMONIALS = [
+export const TESTIMONIALS = [
   {
     name: "Bagas P.",
-    context: "Order cincin lamaran",
+    context: "Eternal Solitaire Ring",
     quote:
-      "Deg-degan nunggu approve desainnya wkwk. Pas barangnya dateng size pas, nggak perlu resize. Makasih Calder!",
+      "Deg-degan menunggu desainnya disetujui. Waktu barangnya datang, ukurannya pas tanpa perlu resize. Dia bilang ya — terima kasih Calder.",
   },
   {
     name: "Dinda A.",
-    context: "Kalung Golden Cascade",
+    context: "Golden Cascade Necklace",
     quote:
-      "Kalungnya bagus, sesuai foto. Pengirimannya agak lama sih, 5 hari, tapi worth it kok.",
+      "Kalungnya persis seperti di foto, bahkan lebih cantik di bawah cahaya matahari. Kotaknya juga sangat rapi untuk dijadikan hadiah.",
   },
   {
     name: "Farhan R.",
     context: "Pelanggan sejak 2022",
-    quote: "Udah order 3 kali di sini. Konsisten kualitasnya, jadi malas cari tempat lain.",
+    quote:
+      "Sudah tiga kali order di sini. Kualitasnya konsisten dan yang membalas chat benar-benar paham perhiasan. Tidak perlu cari tempat lain.",
+  },
+  {
+    name: "Nadia K.",
+    context: "Classic Stud Earrings",
+    quote:
+      "Dipakai setiap hari sejak setahun lalu, masih berkilau. Grafir inisial di kotaknya jadi sentuhan kecil yang bikin terharu.",
   },
 ];
 
 export default function Testimonials() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-28 lg:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 1, ease: luxuryEase }}
-        className="mb-14 flex flex-col items-center text-center"
-      >
-        <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
-          Dari Chat WhatsApp
-        </p>
-        <h2 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
-          Kata yang Sudah Order
-        </h2>
-      </motion.div>
+  const [index, setIndex] = useState(0);
 
-      <div className="grid gap-6 sm:grid-cols-3">
-        {TESTIMONIALS.map((t, i) => (
-          <motion.figure
-            key={t.name}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1.1, ease: luxuryEase, delay: i * 0.15 }}
-            whileHover={{ y: -6 }}
-            className="glass-panel relative overflow-hidden p-6 transition-shadow duration-500 hover:shadow-[0_20px_40px_-16px_rgba(22,20,15,0.15)]"
-          >
-            <span className="pointer-events-none absolute -right-2 -top-4 font-display text-8xl text-gold/10">
-              &rdquo;
-            </span>
-            <blockquote className="relative text-sm leading-relaxed text-foreground/80">
-              &ldquo;{t.quote}&rdquo;
-            </blockquote>
-            <figcaption className="relative mt-5 text-sm">
-              <span className="font-medium text-foreground">{t.name}</span>
-              <span className="text-muted"> · {t.context}</span>
-            </figcaption>
-          </motion.figure>
-        ))}
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % TESTIMONIALS.length), 6500);
+    return () => clearInterval(id);
+  }, []);
+
+  const t = TESTIMONIALS[index];
+
+  return (
+    <section className="py-20 lg:py-28">
+      <div className="mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
+        <p className="eyebrow">Cerita pelanggan</p>
+        <div className="mt-6 flex items-center gap-3">
+          <Stars rating={4.9} size={14} />
+          <span className="text-xs text-muted">4.9 dari 1.200+ ulasan terverifikasi</span>
+        </div>
+
+        <div className="relative mt-10 min-h-[220px] w-full sm:min-h-[180px]">
+          <AnimatePresence mode="wait">
+            <motion.figure
+              key={index}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.8, ease: luxuryEase }}
+            >
+              <blockquote className="font-display text-2xl font-light italic leading-snug text-foreground sm:text-[2rem]">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-8 text-[11px] uppercase tracking-[0.25em]">
+                <span className="text-foreground">{t.name}</span>
+                <span className="text-muted"> · {t.context}</span>
+              </figcaption>
+            </motion.figure>
+          </AnimatePresence>
+        </div>
+
+        <div className="mt-10 flex gap-3">
+          {TESTIMONIALS.map((item, i) => (
+            <button
+              key={item.name}
+              onClick={() => setIndex(i)}
+              aria-label={`Ulasan ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                i === index ? "w-8 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

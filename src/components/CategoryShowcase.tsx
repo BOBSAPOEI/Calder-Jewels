@@ -5,54 +5,47 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { CATEGORIES } from "@/lib/products";
 import { luxuryEase } from "@/lib/motion";
+import SectionHeading from "./home/SectionHeading";
+
+const EXTRA = [
+  { name: "Baru", href: "/products?category=Baru", image: "/images/products/necklace-pear-pendant-silver.jpeg" },
+  { name: "Set Hadiah", href: "/gifts", image: "/images/products/set-snowflake-necklace-earrings.jpeg" },
+];
 
 export default function CategoryShowcase() {
-  return (
-    <section id="kategori" className="bg-surface py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1, ease: luxuryEase }}
-          className="mb-12 flex flex-col items-center text-center"
-        >
-          <p className="text-xs uppercase tracking-[0.3em] text-gold-soft">
-            Telusuri
-          </p>
-          <h2 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">
-            Belanja per Kategori
-          </h2>
-        </motion.div>
+  const items = [
+    EXTRA[0],
+    ...CATEGORIES.map((c) => ({ name: c.name, href: `/products?category=${c.name}`, image: c.image })),
+    EXTRA[1],
+  ];
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {CATEGORIES.map((cat, i) => (
+  return (
+    <section id="kategori" className="py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <SectionHeading eyebrow="Belanja berdasarkan kategori" title="Temukan yang kamu cari" />
+        <div className="no-scrollbar -mx-6 flex snap-x gap-6 overflow-x-auto px-6 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-6 sm:overflow-visible sm:px-0">
+          {items.map((cat, i) => (
             <motion.div
               key={cat.name}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 1.1, ease: luxuryEase, delay: i * 0.12 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 1, ease: luxuryEase, delay: i * 0.07 }}
+              className="w-28 shrink-0 snap-start sm:w-auto"
             >
-              <Link href={`/products?category=${cat.name}`} className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-background">
+              <Link href={cat.href} className="group flex flex-col items-center">
+                <div className="relative aspect-square w-full overflow-hidden rounded-full bg-surface ring-1 ring-transparent ring-offset-4 transition-all duration-500 group-hover:ring-foreground/30">
                   <Image
                     src={cat.image}
                     alt={cat.name}
                     fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                    sizes="(min-width: 640px) 15vw, 30vw"
+                    className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                   />
-                  <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full" />
                 </div>
-                <div className="mt-4 flex items-center justify-center gap-1.5 text-center">
-                  <h3 className="text-xs uppercase tracking-[0.3em] text-foreground">
-                    {cat.name}
-                  </h3>
-                  <span className="translate-x-0 text-gold-soft opacity-0 transition-all duration-500 ease-out group-hover:translate-x-1 group-hover:opacity-100">
-                    →
-                  </span>
-                </div>
+                <span className="mt-4 text-[11px] uppercase tracking-[0.22em] text-foreground">
+                  {cat.name}
+                </span>
               </Link>
             </motion.div>
           ))}
