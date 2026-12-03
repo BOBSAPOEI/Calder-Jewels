@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { mapDbProductRow, ProductRow } from "@/lib/product-mapper";
 import ProductForm from "@/components/admin/ProductForm";
 
-export const metadata = { title: "Edit Produk — Admin Calder Jewels" };
+export const metadata = { title: "Edit Produk · Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function EditProductPage({

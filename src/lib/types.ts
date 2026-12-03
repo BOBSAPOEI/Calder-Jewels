@@ -26,4 +26,6 @@ export type CartItem = {
   size: string;
   material: string;
   quantity: number;
+  /** Optional engraving text (max 12 chars). Adds ENGRAVING_FEE to price. */
+  engraving?: string;
 };

@@ -18,13 +18,8 @@ type CartContextValue = {
   openCart: () => void;
   closeCart: () => void;
   addItem: (item: CartItem) => void;
-  removeItem: (productId: string, size: string, material: string) => void;
-  updateQuantity: (
-    productId: string,
-    size: string,
-    material: string,
-    quantity: number
-  ) => void;
+  removeItem: (key: string) => void;
+  updateQuantity: (key: string, quantity: number) => void;
   clearCart: () => void;
   subtotal: number;
   count: number;
@@ -33,11 +28,13 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function sameLine(
-  a: { productId: string; size: string; material: string },
-  b: { productId: string; size: string; material: string }
-) {
-  return a.productId === b.productId && a.size === b.size && a.material === b.material;
+/** Stable identity for a cart line: same product + options = same line. */
+export function lineKey(item: Pick<CartItem, "productId" | "size" | "material" | "engraving">) {
+  return [item.productId, item.size, item.material, item.engraving ?? ""].join("|");
+}
+
+function sameLine(a: CartItem, b: CartItem) {
+  return lineKey(a) === lineKey(b);
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -76,29 +73,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setIsOpen(true);
   }, []);
 
-  const removeItem = useCallback(
-    (productId: string, size: string, material: string) => {
-      setItems((prev) =>
-        prev.filter((line) => !sameLine(line, { productId, size, material }))
-      );
-    },
-    []
-  );
+  const removeItem = useCallback((key: string) => {
+    setItems((prev) => prev.filter((line) => lineKey(line) !== key));
+  }, []);
 
-  const updateQuantity = useCallback(
-    (productId: string, size: string, material: string, quantity: number) => {
-      setItems((prev) =>
-        prev
-          .map((line) =>
-            sameLine(line, { productId, size, material })
-              ? { ...line, quantity }
-              : line
-          )
-          .filter((line) => line.quantity > 0)
-      );
-    },
-    []
-  );
+  const updateQuantity = useCallback((key: string, quantity: number) => {
+    setItems((prev) =>
+      prev
+        .map((line) => (lineKey(line) === key ? { ...line, quantity } : line))
+        .filter((line) => line.quantity > 0)
+    );
+  }, []);
 
   const clearCart = useCallback(() => setItems([]), []);
   const openCart = useCallback(() => setIsOpen(true), []);

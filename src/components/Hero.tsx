@@ -2,118 +2,194 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
-import MagneticButton from "./MagneticButton";
-import FloatingParticles from "./FloatingParticles";
+
+const SLIDES = [
+  {
+    eyebrow: "Koleksi Eternal",
+    title: "Janji yang\nberkilau selamanya",
+    body: "Cincin solitaire dan halo, dipasang tangan di bengkel kami di Surabaya.",
+    cta: { label: "Temukan Eternal", href: "/collections/eternal" },
+    secondary: { label: "Cincin lamaran", href: "/products?category=Cincin" },
+    image: "/images/products/ring-solitaire-vertical.jpeg",
+    position: "object-center",
+    theme: "dark" as const,
+  },
+  {
+    eyebrow: "Musim Perayaan",
+    title: "Hadiah yang\ndiingat lama",
+    body: "Dibungkus dalam kotak Calder, lengkap dengan kartu ucapan tulisan tangan.",
+    cta: { label: "Panduan Hadiah", href: "/gifts" },
+    secondary: { label: "Set kalung & anting", href: "/gifts?occasion=anniversary" },
+    image: "/images/products/set-snowflake-necklace-earrings.jpeg",
+    position: "object-center",
+    theme: "dark" as const,
+  },
+  {
+    eyebrow: "Koleksi Brilliance",
+    title: "Untuk malam\nyang ingin diingat",
+    body: "Gelang tennis dan hoop pavé — dipoles berulang sampai menyala di bawah lampu.",
+    cta: { label: "Lihat Brilliance", href: "/collections/brilliance" },
+    secondary: { label: "Semua gelang", href: "/products?category=Gelang" },
+    image: "/images/products/bracelet-diamond-solitaire.jpeg",
+    position: "object-center",
+    theme: "dark" as const,
+  },
+];
+
+const DURATION = 7000;
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const go = useCallback((i: number) => setIndex((i + SLIDES.length) % SLIDES.length), []);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setTimeout(() => go(index + 1), DURATION);
+    return () => clearTimeout(id);
+  }, [index, paused, go]);
+
+  const slide = SLIDES[index];
+
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-background">
-      <div className="absolute inset-0 overflow-hidden">
+    <section
+      className="relative h-[calc(100svh-7.5rem)] min-h-[560px] overflow-hidden bg-foreground lg:h-[calc(100svh-9.5rem)]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription="carousel"
+    >
+      <AnimatePresence initial={false}>
         <motion.div
-          className="absolute -left-[15%] top-[-15%] h-[60vw] w-[60vw] rounded-full bg-gold/15 blur-[120px]"
-          animate={{ x: [0, 60, -20, 0], y: [0, 40, -30, 0] }}
-          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-[-20%] top-[5%] h-[50vw] w-[50vw] rounded-full bg-blush/20 blur-[130px]"
-          animate={{ x: [0, -50, 30, 0], y: [0, 30, -40, 0] }}
-          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
-        <motion.div
-          className="absolute bottom-[-25%] left-[15%] h-[45vw] w-[45vw] rounded-full bg-surface blur-[100px]"
-          animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
-          transition={{ duration: 32, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/60" />
-        <FloatingParticles />
+          key={index}
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.2, ease: luxuryEase }}
+        >
+          <motion.div
+            className="absolute inset-0"
+            initial={{ scale: 1.12 }}
+            animate={{ scale: 1.02 }}
+            transition={{ duration: DURATION / 1000 + 1.5, ease: "linear" }}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className={`object-cover ${slide.position}`}
+            />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-black/5" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
+        </motion.div>
+      </AnimatePresence>
+
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 lg:px-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            className="max-w-xl text-white"
+            initial="hidden"
+            animate="show"
+            exit="exit"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.12, delayChildren: 0.35 } },
+              exit: { opacity: 0, transition: { duration: 0.35 } },
+            }}
+          >
+            <motion.p
+              variants={item}
+              className="text-[11px] uppercase tracking-[0.4em] text-white/80"
+            >
+              {slide.eyebrow}
+            </motion.p>
+            <motion.h1
+              variants={item}
+              className="mt-5 whitespace-pre-line font-display text-5xl font-light leading-[1.02] sm:text-6xl lg:text-[5.5rem]"
+            >
+              {slide.title}
+            </motion.h1>
+            <motion.p variants={item} className="mt-6 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
+              {slide.body}
+            </motion.p>
+            <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-6">
+              <Link href={slide.cta.href} className="btn-light">
+                {slide.cta.label}
+              </Link>
+              <Link
+                href={slide.secondary.href}
+                className="link-underline text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
+              >
+                {slide.secondary.label}
+              </Link>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 pt-10 pb-16 lg:grid-cols-2 lg:pt-32 lg:px-8">
-        <div>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: luxuryEase, delay: 0.4 }}
-            className="mb-4 text-xs uppercase tracking-[0.3em] text-gold-soft"
-          >
-            Dikerjakan tangan di Surabaya sejak 2019
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: luxuryEase, delay: 0.55 }}
-            className="max-w-xl font-display text-5xl leading-[1.05] text-foreground sm:text-6xl lg:text-7xl"
-          >
-            Perhiasan yang dipakai, bukan dipajang
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: luxuryEase, delay: 0.75 }}
-            className="mt-6 max-w-md text-base leading-relaxed text-muted"
-          >
-            Dikerjakan dua pengrajin tetap, dari gambar desain sampai poles
-            akhir. Tiap pesanan kami foto sebelum dikirim, jadi kamu tahu
-            persis apa yang datang.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: luxuryEase, delay: 0.95 }}
-            className="mt-9 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton>
-              <Link
-                href="/products"
-                className="block bg-foreground px-8 py-3.5 text-sm font-medium text-background transition-all duration-500 hover:opacity-85"
+      {/* Controls */}
+      <div className="absolute inset-x-0 bottom-8 z-10">
+        <div className="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 lg:px-8">
+          <div className="flex flex-1 gap-3 sm:max-w-md">
+            {SLIDES.map((s, i) => (
+              <button
+                key={s.eyebrow}
+                onClick={() => go(i)}
+                aria-label={`Slide ${i + 1}: ${s.eyebrow}`}
+                aria-current={i === index}
+                className="group flex-1 text-left"
               >
-                Jelajahi Koleksi
-              </Link>
-            </MagneticButton>
-            <MagneticButton>
-              <Link
-                href="#kategori"
-                className="block border border-foreground/25 px-8 py-3.5 text-sm text-foreground transition-all duration-500 hover:border-foreground/60"
-              >
-                Lihat Kategori
-              </Link>
-            </MagneticButton>
-          </motion.div>
+                <span className="hidden pb-2 text-[10px] uppercase tracking-[0.25em] text-white/60 transition-colors group-hover:text-white sm:block">
+                  0{i + 1} · {s.eyebrow}
+                </span>
+                <span className="relative block h-px w-full overflow-hidden bg-white/30">
+                  {i === index && (
+                    <motion.span
+                      key={`${index}-${paused}`}
+                      className="absolute inset-y-0 left-0 bg-white"
+                      initial={{ width: paused ? "100%" : "0%" }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: paused ? 0 : DURATION / 1000, ease: "linear" }}
+                    />
+                  )}
+                  {i < index && <span className="absolute inset-0 bg-white/70" />}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <ArrowButton dir={-1} onClick={() => go(index - 1)} />
+            <ArrowButton dir={1} onClick={() => go(index + 1)} />
+          </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, delay: 0.3, ease: luxuryEase }}
-          className="relative order-first mx-auto w-full max-w-md lg:order-none lg:max-w-none"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-            <motion.div
-              initial={{ scale: 1.15 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 3.2, ease: luxuryEase }}
-              className="absolute inset-0"
-            >
-              <Image
-                src="/images/products/ring-solitaire-vertical.jpeg"
-                alt="Cincin solitaire Calder"
-                fill
-                priority
-                sizes="(min-width: 1024px) 45vw, 90vw"
-                className="object-cover"
-              />
-            </motion.div>
-          </div>
-          <div className="mt-4 flex items-baseline justify-between text-[11px] uppercase tracking-[0.3em] text-muted">
-            <span>Eternal Solitaire</span>
-            <Link href="/products/eternal-solitaire-ring" className="text-foreground underline-offset-4 hover:underline">
-              Lihat detail
-            </Link>
-          </div>
-        </motion.div>
       </div>
     </section>
+  );
+}
+
+const item = {
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 1, ease: luxuryEase } },
+};
+
+function ArrowButton({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={dir === 1 ? "Slide berikutnya" : "Slide sebelumnya"}
+      className="flex h-11 w-11 items-center justify-center border border-white/40 text-white transition-colors hover:bg-white hover:text-foreground"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d={dir === 1 ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6"} />
+      </svg>
+    </button>
   );
 }

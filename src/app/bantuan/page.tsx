@@ -3,7 +3,7 @@ import { RING_SIZES, SHIPPING_POINTS, CARE_POINTS, FAQ } from "@/lib/service-inf
 import { ADMIN_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Bantuan — Calder Jewels",
+  title: "Bantuan",
   description: "Panduan ukuran cincin, pengiriman, tukar ukuran, perawatan perhiasan, dan pertanyaan yang sering ditanyakan.",
 };
 

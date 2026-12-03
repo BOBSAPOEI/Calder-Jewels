@@ -18,7 +18,7 @@ export function buildOrderMessage(items: CartItem[], details: CheckoutDetails) {
     "",
     ...items.map(
       (item, i) =>
-        `${i + 1}. ${item.name} (${item.material}, Ukuran ${item.size}) x${item.quantity} — ${formatIDR(
+        `${i + 1}. ${item.name} (${item.material}, Ukuran ${item.size}${item.engraving ? `, Grafir "${item.engraving}"` : ""}) x${item.quantity} — ${formatIDR(
           item.price * item.quantity
         )}`
     ),
@@ -60,7 +60,7 @@ export function buildFullCheckoutMessage(items: CartItem[], summary: FullCheckou
     "",
     ...items.map(
       (item, i) =>
-        `${i + 1}. ${item.name} (${item.material}, Ukuran ${item.size}) x${item.quantity} — ${formatIDR(
+        `${i + 1}. ${item.name} (${item.material}, Ukuran ${item.size}${item.engraving ? `, Grafir "${item.engraving}"` : ""}) x${item.quantity} — ${formatIDR(
           item.price * item.quantity
         )}`
     ),
